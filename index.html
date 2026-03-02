@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ping-Jung Shih | Personal Page</title>
+    <meta name="description" content="Personal single-page website for Ping-Jung Shih featuring a dynamic live clock.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <div class="glass-card">
+            <header class="hero">
+                <h1 id="name">Ping-Jung Shih</h1>
+                <p class="subtitle">Personal Portfolio & Space</p>
+            </header>
+
+            <section class="time-section">
+                <div class="time-display">
+                    <span id="clock" class="clock-digits">00:00:00</span>
+                    <span id="date" class="date-display"></span>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <div class="status-indicator">
+                    <span class="dot"></span>
+                    Online
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+
+            const timeOptions = {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            };
+            document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', timeOptions);
+
+            const dateOptions = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            };
+            document.getElementById('date').textContent = now.toLocaleDateString('en-US', dateOptions);
+        }
+
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        window.addEventListener('load', () => {
+            document.querySelector('.glass-card').classList.add('visible');
+        });
+
+        // Antigravity effect
+        const card = document.querySelector('.glass-card');
+        const blobs = document.querySelectorAll('.blob');
+
+        document.addEventListener('mousemove', (e) => {
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2;
+            const dx = (e.clientX - cx) / cx;  // -1 to 1
+            const dy = (e.clientY - cy) / cy;  // -1 to 1
+
+            // Card 3D tilt
+            card.style.transform = `
+                translateY(0)
+                rotateX(${-dy * 10}deg)
+                rotateY(${dx * 10}deg)
+            `;
+
+            // Blobs repel from mouse
+            blobs.forEach((blob, i) => {
+                const strength = (i + 1) * 18;
+                blob.style.transform = `translate(${-dx * strength}px, ${-dy * strength}px)`;
+            });
+        });
+
+        document.addEventListener('mouseleave', () => {
+            card.style.transform = 'translateY(0) rotateX(0deg) rotateY(0deg)';
+            blobs.forEach(blob => blob.style.transform = '');
+        });
+    </script>
+</body>
+</html>
